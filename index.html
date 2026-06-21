@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PhishGuard</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="contianer">
+            <header>
+                <h1>PhishGuard</h1>
+            </header>
+
+            <main>
+                <div class="input-section">
+                    <label for="urlInput">Test URL:</label>
+                    <input type="text" id="urlInput" placeholder="Paste a link here" autocomplete="off">
+                    <button id="analyzeBtn">Run Threath Lookup</button>
+                </div>
+
+                <div class="result-section hidden" id="resultSection">
+                    <h2>Threath Verdict</h2>
+                    <div id="riskScore" class="risk-badge">Analyzing...</div>
+
+                    <div class="verdict-card">
+                        <h3> Database Status</h3>
+                        <p id="dbStatus"></p>
+                    </div>
+
+                    <div class="verdict-card">
+                        <h3>Structural Analysis</h3>
+                        <ul id="flaggedItems"></ul>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <script src="script.js"></script>
+    </body>
+</html>
