@@ -1,136 +1,200 @@
+:root {
+    --surface-bg: #0b0f19;
+    --card-surface: #131b2e;
+    --card-inner: #1c2742;
+    --border-color: #263554;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --accent-blue: #3b82f6;
+    --accent-blue-glow: rgba(59, 130, 246, 0.25);
+    --signal-green: #10b981;
+    --signal-green-bg: rgba(16, 185, 129, 0.1);
+    --signal-red: #ef4444;
+    --signal-red-bg: rgba(239, 68, 68, 0.1);
+}
+
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #0b1329; /* Deep dark background matching your UI */
-    color: #cbd5e1;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--surface-bg);
+    color: var(--text-main);
     margin: 0;
-    padding: 20px;
+    min-height: 100vh;
     display: flex;
+    align-items: center;
     justify-content: center;
 }
 
-.container {
+.app-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
     width: 100%;
-    max-width: 750px;
-    margin: 40px auto;
-    background: #1c2541; /* Dark slate card background */
-    padding: 35px;
-    border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-    text-align: left;
+    max-width: 800px;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.console-card, .dashboard-card {
+    background: var(--card-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
 }
 
 header h1 {
-    color: #ffffff;
-    margin: 0 0 10px 0;
-    font-size: 2rem;
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
 }
 
-.label {
-    color: #8da2bb;
-    margin: 0 0 8px 0;
+.badge-premium {
+    font-size: 0.75rem;
+    background: var(--accent-blue);
+    padding: 4px 8px;
+    border-radius: 6px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    margin: 6px 0 0 0;
     font-size: 0.95rem;
 }
 
-.input-section {
-    margin-bottom: 25px;
+.input-group {
+    margin-top: 32px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
 }
 
 input[type="text"] {
     width: 100%;
-    padding: 14px;
-    background: #232f52;
-    border: 1px solid #3b4b75;
-    border-radius: 6px;
+    padding: 16px;
+    background: #070a12;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
     color: #ffffff;
     font-size: 15px;
     box-sizing: border-box;
-    margin-bottom: 15px;
+    margin-bottom: 16px;
     outline: none;
+    transition: all 0.2s ease;
 }
 
 input[type="text"]:focus {
-    border-color: #3b82f6;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 4px var(--accent-blue-glow);
 }
 
-button {
-    background-color: #3b82f6; /* Accent blue trigger button */
+.primary-btn {
+    width: 100%;
+    background: var(--accent-blue);
     color: white;
-    padding: 12px 24px;
+    padding: 16px;
     border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 15px;
+    border-radius: 8px;
+    font-size: 16px;
     font-weight: 600;
+    cursor: pointer;
     transition: background 0.2s ease;
 }
 
-button:hover {
-    background-color: #2563eb;
+.primary-btn:hover { background: #2563eb; }
+
+/* Dashboard Design Enhancements */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 20px;
 }
 
-/* Structural UI for Results Panel */
-.result-section {
-    margin-top: 30px;
-    padding-top: 25px;
-    border-top: 1px solid #3b4b75;
-}
-
-.result-section h2 {
-    color: #ffffff;
-    font-size: 1.4rem;
-    margin-top: 0;
-    margin-bottom: 15px;
-}
-
-.verdict-card {
-    background: #232f52;
-    padding: 18px;
-    border-radius: 8px;
-    margin-bottom: 15px;
-}
-
-.verdict-card h3 {
-    margin: 0 0 8px 0;
-    color: #8da2bb;
-    font-size: 12px;
+.eyebrow {
+    font-size: 0.75rem;
     text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    font-weight: 700;
+}
+
+.dashboard-header h2 { margin: 4px 0 0 0; font-size: 1.3rem; }
+
+.master-verdict-badge {
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.badge-fake { background: var(--signal-red); box-shadow: 0 0 15px rgba(239, 68, 68, 0.4); }
+.badge-legit { background: var(--signal-green); box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
+
+.status-callout {
+    padding: 16px;
+    border-radius: 8px;
+    margin: 20px 0;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.callout-fake { background: var(--signal-red-bg); border-left: 4px solid var(--signal-red); }
+.callout-legit { background: var(--signal-green-bg); border-left: 4px solid var(--signal-green); }
+
+/* Proof Grid Layout Container */
+.evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.metric-card {
+    background: var(--card-inner);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.metric-icon { font-size: 1.5rem; }
+.metric-info h4 { margin: 0; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; }
+.metric-info p { margin: 4px 0 0 0; font-size: 0.95rem; font-weight: 600; }
+
+.pipeline-section h3 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
     letter-spacing: 0.05em;
 }
 
-.verdict-card p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-/* Status Badges */
-.risk-badge {
-    display: inline-block;
-    padding: 8px 18px;
-    border-radius: 6px;
-    font-weight: bold;
-    color: white;
-    margin-bottom: 20px;
-    font-size: 14px;
-}
-
-.risk-high { background-color: #ef4444; } /* Alert Red */
-.risk-med { background-color: #f59e0b; }  /* Alert Yellow */
-.risk-low { background-color: #10b981; }  /* Safe Green */
-
-ul {
-    padding-left: 20px;
-    margin: 0;
-}
-
-li {
+.trace-log-list { list-style: none; padding: 0; margin: 0; }
+.trace-log-list li {
+    background: #070a12;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
     margin-bottom: 8px;
-    color: #e2e8f0;
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: 0.9rem;
 }
 
-/* Hidden Class Utility toggle */
-.hidden {
-    display: none !important;
+.hidden { display: none !important; }
+
+@media (max-width: 600px) {
+    .evidence-grid { grid-template-columns: 1fr; }
 }
