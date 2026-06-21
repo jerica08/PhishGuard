@@ -1,40 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>PhishGuard</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <div class="contianer">
-            <header>
-                <h1>PhishGuard</h1>
-            </header>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard - Threat Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PhishGuard</h1>
+            <p class="label">Test URL:</p>
+        </header>
 
-            <main>
-                <div class="input-section">
-                    <label for="urlInput">Test URL:</label>
-                    <input type="text" id="urlInput" placeholder="Paste a link here" autocomplete="off">
-                    <button id="analyzeBtn">Run Threath Lookup</button>
+        <main>
+            <div class="input-section">
+                <input type="text" id="urlInput" placeholder="Paste a link here" autocomplete="off">
+                <button id="analyzeBtn">Run Threat Lookup</button>
+            </div>
+
+            <div class="result-section hidden" id="resultSection">
+                <h2>Threat Verdict</h2>
+                <div id="riskScore" class="risk-badge">Analyzing...</div>
+                
+                <div class="verdict-card">
+                    <h3>Database Status</h3>
+                    <p id="dbStatus"></p>
                 </div>
 
-                <div class="result-section hidden" id="resultSection">
-                    <h2>Threath Verdict</h2>
-                    <div id="riskScore" class="risk-badge">Analyzing...</div>
-
-                    <div class="verdict-card">
-                        <h3> Database Status</h3>
-                        <p id="dbStatus"></p>
-                    </div>
-
-                    <div class="verdict-card">
-                        <h3>Structural Analysis</h3>
-                        <ul id="flaggedItems"></ul>
-                    </div>
+                <div class="verdict-card">
+                    <h3>Structural Analysis</h3>
+                    <ul id="flaggedItems"></ul>
                 </div>
-            </main>
-        </div>
-        <script src="script.js"></script>
-    </body>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
 </html>

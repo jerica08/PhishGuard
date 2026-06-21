@@ -1,0 +1,136 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0b1329; /* Deep dark background matching your UI */
+    color: #cbd5e1;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 750px;
+    margin: 40px auto;
+    background: #1c2541; /* Dark slate card background */
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    text-align: left;
+}
+
+header h1 {
+    color: #ffffff;
+    margin: 0 0 10px 0;
+    font-size: 2rem;
+}
+
+.label {
+    color: #8da2bb;
+    margin: 0 0 8px 0;
+    font-size: 0.95rem;
+}
+
+.input-section {
+    margin-bottom: 25px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 14px;
+    background: #232f52;
+    border: 1px solid #3b4b75;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 15px;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: #3b82f6;
+}
+
+button {
+    background-color: #3b82f6; /* Accent blue trigger button */
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+button:hover {
+    background-color: #2563eb;
+}
+
+/* Structural UI for Results Panel */
+.result-section {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #3b4b75;
+}
+
+.result-section h2 {
+    color: #ffffff;
+    font-size: 1.4rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.verdict-card {
+    background: #232f52;
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.verdict-card h3 {
+    margin: 0 0 8px 0;
+    color: #8da2bb;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.verdict-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Status Badges */
+.risk-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.risk-high { background-color: #ef4444; } /* Alert Red */
+.risk-med { background-color: #f59e0b; }  /* Alert Yellow */
+.risk-low { background-color: #10b981; }  /* Safe Green */
+
+ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+li {
+    margin-bottom: 8px;
+    color: #e2e8f0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Hidden Class Utility toggle */
+.hidden {
+    display: none !important;
+}
